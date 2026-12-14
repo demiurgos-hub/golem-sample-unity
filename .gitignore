@@ -1,0 +1,34 @@
+# Unity generates these alongside Assets, Packages and ProjectSettings.
+/unity/Library/
+/unity/Logs/
+/unity/Temp/
+/unity/obj/
+/unity/UserSettings/
+/unity/Build*/
+/unity/MemoryCaptures/
+/unity/Recordings/
+/unity/ExportedObj/
+/unity/CrashReports/
+
+# Local builds, test reports and captures
+/.work/
+/unity/TestResults*.xml
+*.log
+
+# Go binaries and local workspaces
+/server
+/server.exe
+*.test
+*.test.exe
+go.work*
+
+# IDE and OS files
+*.csproj
+*.sln*
+*.user
+*.suo
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

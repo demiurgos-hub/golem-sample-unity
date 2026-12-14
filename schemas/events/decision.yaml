@@ -1,0 +1,6 @@
+event: Decision
+target: session
+fields:
+  request: int32
+  outcome: string
+  trip: int32

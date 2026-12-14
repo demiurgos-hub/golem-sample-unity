@@ -1,0 +1,5 @@
+{
+  "name":"Dispatch.PlayMode",
+  "references":["CloudRoost","GolemEngine.Unity","GolemEngine.Unity.WebTransport"],
+  "optionalUnityReferences":["TestAssemblies"]
+}

@@ -1,0 +1,6 @@
+command: PullLever
+target: entity
+entity_type: Keeper
+fields:
+  lever_id: int64
+  request: int32

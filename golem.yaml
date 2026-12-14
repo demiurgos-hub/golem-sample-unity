@@ -1,0 +1,21 @@
+entity_schema: schemas/entities
+command_schema: schemas/commands
+event_schema: schemas/events
+simulation:
+  dimensions: 3
+content:
+  schema: content/dispatch.schema.json
+  bundle: content/dispatch.bundle.json
+proto:
+  package: roost
+  out: internal/generated/roost.proto
+integrations:
+  go-server:
+    out: internal/generated
+    package: generated
+  csharp-client:
+    out: unity/Assets/Generated/Client
+    package: Roost.Net
+  unity:
+    out: unity/Assets/Generated/Views
+    package: Roost.Net

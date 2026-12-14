@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "schema_hash": "083d7f403a32774732a2f8bfe55a55802deaca7b6285dd1c44bec9ca8adeb129",
+  "definitions": [
+    {
+      "id": "dispatch/Courier/porter",
+      "type": "Courier",
+      "factory": "courier",
+      "values": {
+        "speed": 1.7999999523162842
+      },
+      "source": {
+        "guid": "611c5ca68cd94904f92dc04c2b0de9af",
+        "local_id": "11400000",
+        "path": "Assets/Editor/porter.asset"
+      }
+    },
+    {
+      "id": "dispatch/Courier/swift",
+      "type": "Courier",
+      "factory": "courier",
+      "values": {
+        "speed": 3.5999999046325684
+      },
+      "source": {
+        "guid": "6de178994d002f345be3b3da69484ccb",
+        "local_id": "11400000",
+        "path": "Assets/Editor/swift.asset"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"name":"CloudRoost.Editor","references":["CloudRoost","GolemEngine.Unity","GolemEngine.Unity.Editor"],"includePlatforms":["Editor"]}

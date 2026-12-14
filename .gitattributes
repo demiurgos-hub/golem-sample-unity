@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.bin binary
+*.ttf binary
+*.asset -text
+*.meta text eol=lf
+*.golemgeo binary
+*.wav binary

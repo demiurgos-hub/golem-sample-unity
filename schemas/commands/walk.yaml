@@ -1,0 +1,6 @@
+command: Walk
+target: entity
+entity_type: Keeper
+fields:
+  dx: float
+  dz: float

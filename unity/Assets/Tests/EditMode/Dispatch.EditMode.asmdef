@@ -1,0 +1,6 @@
+{
+  "name":"Dispatch.EditMode",
+  "references":["CloudRoost","GolemEngine.Unity","CloudRoost.Editor","GolemEngine.Unity.Editor"],
+  "includePlatforms":["Editor"],
+  "optionalUnityReferences":["TestAssemblies"]
+}

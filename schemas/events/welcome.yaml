@@ -1,0 +1,4 @@
+event: Welcome
+target: session
+fields:
+  keeper_id: int64

@@ -1,0 +1,22 @@
+name: Cloud Roost
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GOWORK: "off"
+      GOARCH: amd64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go mod download
+      - run: go mod verify
+      - run: go mod tidy -diff
+      - run: go tool golem-bake --check
+      - run: go test -count=1 ./...
+      - run: go build ./cmd/server

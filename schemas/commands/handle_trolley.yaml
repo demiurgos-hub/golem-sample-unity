@@ -1,0 +1,7 @@
+command: HandleTrolley
+target: entity
+entity_type: Keeper
+fields:
+  trolley_id: int64
+  take: bool
+  request: int32

@@ -1,0 +1,1 @@
+{"generator":"Golem Scribe content v1","types":[{"definition":true,"entity":"Courier","fields":[{"name":"speed","type":"float32"}],"kind":"record","name":"Courier"}],"version":1}

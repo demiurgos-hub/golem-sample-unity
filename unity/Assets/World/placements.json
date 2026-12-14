@@ -1,0 +1,7 @@
+{
+  "placements": [
+    { "id": "terrace", "template": "deck", "x": 0, "z": 0 },
+    { "id": "west-garden", "template": "planter", "x": -1.65, "z": 0 },
+    { "id": "east-garden", "template": "planter", "x": 1.65, "z": 0 }
+  ]
+}
