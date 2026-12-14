@@ -15,8 +15,8 @@ You'll need **Go 1.27.1 or later** on amd64, **Git** on your PATH, and a license
 ### 1. Start the server
 
 ```powershell
-git clone https://github.com/demiurgos-hub/golem-sample-unity-cloud-roost.git
-cd golem-sample-unity-cloud-roost
+git clone https://github.com/demiurgos-hub/golem-sample-unity.git
+cd golem-sample-unity
 $env:GOWORK = 'off'
 go mod download
 go run ./cmd/server
