@@ -165,6 +165,6 @@ The [Foundry recipes](unity/Assets/Editor/BuildStation.cs) generate the [courier
 - **Cloud Roost → Rebuild artwork and scene** replaces the saved scene and model artwork. Save custom work separately first.
 - **Cloud Roost → Rebuild lever and trolley** regenerates those two models and exports the station. Run `node tools/lever.mjs` from the repository root to regenerate the [lever sound](tools/lever.mjs).
 - [Barlow Bold](unity/Assets/Lettering/barlow-OFL.txt) by the Barlow Project Authors and [IBM Plex Mono Medium](unity/Assets/Lettering/ibmplexmono-OFL.txt) by IBM are bundled under the SIL Open Font License 1.1.
-- The sample pins [Golem Engine](https://github.com/demiurgos-hub/golem-engine) v0.4.0 and [WebTransport C#](https://github.com/demiurgos-hub/webtransport-csharp) v0.3.1. The desktop client uses the built-in WebSocket transport.
+- The sample pins [Golem Engine](https://github.com/demiurgos-hub/golem-engine) v0.4.1 and [WebTransport C#](https://github.com/demiurgos-hub/webtransport-csharp) v0.3.1. The desktop client uses the built-in WebSocket transport.
 
 Tested on Windows x64 with Unity 6000.3.13f1 and Go 1.27.1. This sample targets a local Editor and desktop players. WebGL, public server hosting, and persistent sessions are outside its scope.

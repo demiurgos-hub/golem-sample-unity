@@ -6,9 +6,11 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	_sync "sync"
 	"time"
 
 	"github.com/demiurgos-hub/golem-engine/golem"
+	_pb "github.com/demiurgos-hub/golem-engine/golem/pb"
 	"github.com/demiurgos-hub/golem-engine/golem/snapshot"
 )
 
@@ -31,7 +33,7 @@ func NewServer(cfg golem.ServerConfig) (*golem.Server, *Runtime) {
 
 // NewRuntime attaches generated serializers and helpers to srv.
 func NewRuntime(srv *golem.Server) *Runtime {
-	srv.SetRemovalSerializer(MarshalEntityRemoved)
+	srv.SetRemovalAppender(appendEntityRemoved)
 	rt := &Runtime{Server: srv}
 	rt.Commands = NewCommandRouter(srv)
 	rt.Events = NewEventBroadcaster(srv)
@@ -190,6 +192,13 @@ func RegisterTrolleyWrapper(fn func(*SyncedTrolley) golem.Entity) {
 	restoreTrolleyWrapper = fn
 }
 
+func appendEntityRemoved(dst []byte, entityID int64, revision uint64) []byte {
+	start := len(dst)
+	msg := EntityRemoved{EntityId: entityID, Revision: revision}
+	dst = msg.golemAppendMarshal(append(dst, 0, 0))
+	return _pb.PatchFramedHeader(dst, start, _golemEntityTagEntityRemoved)
+}
+
 // MarshalEntityRemoved returns a serialized EntityUpdate containing an EntityRemoved payload.
 func MarshalEntityRemoved(entityID int64, revision uint64) ([]byte, error) {
 	msg := &EntityUpdate{
@@ -308,11 +317,7 @@ func (r *CommandRouter) Dispatch(senderID int64, data []byte) error {
 	}
 	switch p := msg.Payload.(type) {
 	case *ClientMessage_HandleTrolleyCommand:
-		owner, ok := r.srv.Owner(p.HandleTrolleyCommand.EntityId)
-		if !ok || owner != senderID {
-			return nil
-		}
-		raw, ok := r.srv.Get(p.HandleTrolleyCommand.EntityId)
+		raw, ok := r.srv.OwnedEntity(p.HandleTrolleyCommand.EntityId, senderID)
 		if !ok {
 			return nil
 		}
@@ -328,11 +333,7 @@ func (r *CommandRouter) Dispatch(senderID int64, data []byte) error {
 			r.onHandleTrolley(senderID, entity, p.HandleTrolleyCommand)
 		}
 	case *ClientMessage_PullLeverCommand:
-		owner, ok := r.srv.Owner(p.PullLeverCommand.EntityId)
-		if !ok || owner != senderID {
-			return nil
-		}
-		raw, ok := r.srv.Get(p.PullLeverCommand.EntityId)
+		raw, ok := r.srv.OwnedEntity(p.PullLeverCommand.EntityId, senderID)
 		if !ok {
 			return nil
 		}
@@ -348,11 +349,7 @@ func (r *CommandRouter) Dispatch(senderID int64, data []byte) error {
 			r.onPullLever(senderID, entity, p.PullLeverCommand)
 		}
 	case *ClientMessage_WalkCommand:
-		owner, ok := r.srv.Owner(p.WalkCommand.EntityId)
-		if !ok || owner != senderID {
-			return nil
-		}
-		raw, ok := r.srv.Get(p.WalkCommand.EntityId)
+		raw, ok := r.srv.OwnedEntity(p.WalkCommand.EntityId, senderID)
 		if !ok {
 			return nil
 		}
@@ -445,6 +442,13 @@ func (r *CommandRouter) BindAllHandlers(onError CommandErrorHandler) {
 	r.BindReliableOrderedHandler(onError)
 }
 
+var _golemEventBufPool = _sync.Pool{
+	New: func() any {
+		b := make([]byte, 0, 256)
+		return &b
+	},
+}
+
 // EventBroadcaster sends typed server events to connected clients on each
 // event's schema delivery lane, through the server event APIs so space
 // switches keep the events ordered behind their transitions.
@@ -461,14 +465,28 @@ func NewEventBroadcaster(srv *golem.Server) *EventBroadcaster {
 
 // SendDecision sends a Decision event to a single session.
 func (_b *EventBroadcaster) SendDecision(sessionID int64, outcome string, request int32, trip int32) error {
-	_evt := &DecisionEvent{Outcome: outcome, Request: request, Trip: trip}
-	_se := &ServerEvent{Payload: &ServerEvent_DecisionEvent{DecisionEvent: _evt}}
-	return _b.srv.SendServerEvent(sessionID, golem.EventStream, _se.Marshal())
+	_evt := DecisionEvent{Outcome: outcome, Request: request, Trip: trip}
+	_bp := _golemEventBufPool.Get().(*[]byte)
+	_inner := _evt.golemAppendMarshal((*_bp)[:0])
+	_n := len(_inner)
+	_env := _pb.AppendFramedMessage(_inner, _golemEventTagDecisionEvent, _inner)
+	_data := _env[_n:]
+	_err := _b.srv.SendServerEvent(sessionID, golem.EventStream, _data)
+	*_bp = _env[:0]
+	_golemEventBufPool.Put(_bp)
+	return _err
 }
 
 // SendWelcome sends a Welcome event to a single session.
 func (_b *EventBroadcaster) SendWelcome(sessionID int64, keeperId int64) error {
-	_evt := &WelcomeEvent{KeeperId: keeperId}
-	_se := &ServerEvent{Payload: &ServerEvent_WelcomeEvent{WelcomeEvent: _evt}}
-	return _b.srv.SendServerEvent(sessionID, golem.EventStream, _se.Marshal())
+	_evt := WelcomeEvent{KeeperId: keeperId}
+	_bp := _golemEventBufPool.Get().(*[]byte)
+	_inner := _evt.golemAppendMarshal((*_bp)[:0])
+	_n := len(_inner)
+	_env := _pb.AppendFramedMessage(_inner, _golemEventTagWelcomeEvent, _inner)
+	_data := _env[_n:]
+	_err := _b.srv.SendServerEvent(sessionID, golem.EventStream, _data)
+	*_bp = _env[:0]
+	_golemEventBufPool.Put(_bp)
+	return _err
 }

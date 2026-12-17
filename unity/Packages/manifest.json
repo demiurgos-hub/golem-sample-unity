@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "io.demiurgos.golemengine": "https://github.com/demiurgos-hub/golem-engine.git#upm/v0.4.0",
+    "io.demiurgos.golemengine": "https://github.com/demiurgos-hub/golem-engine.git#upm/v0.4.1",
     "io.demiurgos.webtransport": "https://github.com/demiurgos-hub/webtransport-csharp.git#upm/v0.3.1",
     "com.unity.test-framework": "1.6.0",
     "com.unity.modules.audio": "1.0.0",

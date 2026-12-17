@@ -17,7 +17,7 @@
       }
     },
     "io.demiurgos.golemengine": {
-      "version": "https://github.com/demiurgos-hub/golem-engine.git#upm/v0.4.0",
+      "version": "https://github.com/demiurgos-hub/golem-engine.git#upm/v0.4.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -30,7 +30,7 @@
         "com.unity.modules.terrainphysics": "1.0.0",
         "com.unity.modules.unitywebrequest": "1.0.0"
       },
-      "hash": "a290c7bba2e780e7beafc94333133c597096a969"
+      "hash": "36fd991edd946fb4af24f75e120f1e5ca86f4651"
     },
     "io.demiurgos.webtransport": {
       "version": "https://github.com/demiurgos-hub/webtransport-csharp.git#upm/v0.3.1",
